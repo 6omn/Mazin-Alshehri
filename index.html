@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mazin Alshehri | Cybersecurity Portfolio</title>
+    <title>Mazin Alshehri | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -15,7 +15,7 @@
             --text-main: #ffffff;
             --text-secondary: #a1a1aa;
             
-            /* Neon Accents - Consistent Theme */
+            /* Neon Accents */
             --accent-primary: #7c3aed; /* Electric Violet */
             --accent-secondary: #0ea5e9; /* Cyan */
             --gradient-text: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 50%, #0ea5e9 100%);
@@ -28,6 +28,11 @@
             scroll-behavior: smooth;
         }
 
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
         body {
             font-family: 'Outfit', sans-serif;
             background-color: var(--bg-color);
@@ -35,11 +40,6 @@
             overflow-x: hidden;
             line-height: 1.6;
         }
-
-        /* --- Custom Scrollbar --- */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
 
         /* --- Layout --- */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
@@ -54,7 +54,6 @@
 
         .nav-flex { display: flex; justify-content: space-between; align-items: center; }
         
-        /* Updated Logo Style */
         .logo-text { 
             font-weight: 800; 
             font-size: 1.2rem; 
@@ -79,18 +78,19 @@
         }
 
         .hero-title {
-            font-size: 6rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+            font-size: 5.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 20px;
             background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             letter-spacing: -3px; text-shadow: 0 20px 80px rgba(124, 58, 237, 0.25);
         }
 
         .hero-subtitle {
-            font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--accent-secondary);
-            background: rgba(14, 165, 233, 0.1); padding: 8px 20px; border-radius: 30px;
+            font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--accent-secondary);
+            background: rgba(14, 165, 233, 0.1); padding: 10px 22px; border-radius: 30px;
             display: inline-block; margin-bottom: 30px; border: 1px solid rgba(14, 165, 233, 0.2);
+            max-width: 90%; word-break: break-word;
         }
 
-        .hero p { max-width: 600px; margin: 0 auto 40px; color: var(--text-secondary); font-size: 1.1rem; }
+        .hero p { max-width: 700px; margin: 0 auto 40px; color: var(--text-secondary); font-size: 1.1rem; }
 
         .hero-btns { display: flex; gap: 20px; justify-content: center; }
 
@@ -114,10 +114,10 @@
             background: linear-gradient(to bottom, #fff, #7c3aed);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .skill-name { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: #fff; }
+        .skill-name { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; color: #fff; }
 
         /* --- TIMELINE (About) --- */
-        .timeline-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        .timeline-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
         .timeline-block h3 { font-size: 1.8rem; margin-bottom: 30px; color: var(--text-main); display: flex; align-items: center; gap: 15px; }
         
         .card {
@@ -127,9 +127,11 @@
         .card h4 { font-size: 1.3rem; color: #fff; margin-bottom: 5px; }
         .card-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent-secondary); margin-bottom: 10px; display: block; }
         .card p { color: var(--text-secondary); font-size: 0.95rem; }
+        .card ul { margin-left: 18px; color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px; }
+        .card ul li { margin-bottom: 6px; }
 
-        /* --- HONORS SECTION (Distinctive but Harmonious) --- */
-        .honors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        /* --- HONORS SECTION --- */
+        .honors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
         .honor-card {
             background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(124, 58, 237, 0.05) 100%);
             border: 1px solid var(--border-color);
@@ -143,7 +145,7 @@
         }
         .honor-icon { 
             font-size: 2rem; 
-            color: var(--accent-secondary); /* Cyan for distinction */
+            color: var(--accent-secondary); 
             margin-bottom: 20px; 
         }
         .honor-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
@@ -153,10 +155,22 @@
         .project-card {
             background: var(--glass-bg); border: 1px solid var(--border-color);
             border-radius: 20px; padding: 35px; transition: 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between;
         }
-        .project-card:hover { border-color: var(--accent-secondary); }
+        .project-card:hover { border-color: var(--accent-secondary); transform: translateY(-5px); }
         .project-icon { font-size: 2.5rem; color: var(--accent-secondary); margin-bottom: 20px; }
-        .project-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .project-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #fff; }
+        .project-tag { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 0.75rem; 
+            color: var(--accent-primary); 
+            background: rgba(124, 58, 237, 0.15); 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            display: inline-block; 
+            margin-top: 15px;
+            width: fit-content;
+        }
 
         /* --- FOOTER --- */
         .contact-section { text-align: center; background: linear-gradient(to top, rgba(124, 58, 237, 0.1), transparent); }
@@ -172,7 +186,8 @@
 
         /* Mobile */
         @media (max-width: 768px) {
-            .hero-title { font-size: 3.5rem; }
+            .hero-title { font-size: 3.2rem; }
+            .hero-subtitle { font-size: 0.85rem; }
             .timeline-container { grid-template-columns: 1fr; gap: 40px; }
             .nav-links { display: none; }
             .skill-card i { font-size: 3rem; }
@@ -188,7 +203,8 @@
             <div class="nav-links">
                 <a href="#skills">Skills</a>
                 <a href="#about">About</a>
-                <a href="#honors">Honors</a> <a href="#projects">Work</a>
+                <a href="#honors">Honors</a>
+                <a href="#projects">Projects & Labs</a>
                 <a href="#contact">Contact</a>
                 <a href="https://www.linkedin.com/in/mazin-alshehri-9656153a4" target="_blank" class="linkedin-icon">
                     <i class="fab fa-linkedin"></i>
@@ -199,11 +215,13 @@
 
     <section class="hero">
         <div class="container">
-            <div class="hero-subtitle">Network & Security Student</div>
+            <!-- Text updated to match image perfectly -->
+            <div class="hero-subtitle">
+                Computer Networks and Security Graduate | Telecommunications Designer | Cybersecurity & Infrastructure Enthusiast
+            </div>
             <h1 class="hero-title">Mazin Alshehri</h1>
             <p>
-                Focused on Ethical Hacking, Network Defense, and Automation.
-                Building secure digital infrastructures for the future.
+                Passionate about Cybersecurity, Network Defense, and Threat Mitigation, backed by practical experience in Telecommunications & Infrastructure Design.
             </p>
             <div class="hero-btns">
                 <a href="#contact" class="contact-btn" style="background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);">
@@ -221,28 +239,28 @@
             <h2 class="section-title">Technical <span>Arsenal</span></h2>
             <div class="skills-grid">
                 <div class="skill-card">
+                    <i class="fas fa-drafting-compass"></i>
+                    <div class="skill-name">MicroStation</div>
+                </div>
+                <div class="skill-card">
                     <i class="fas fa-network-wired"></i>
                     <div class="skill-name">Cisco Packet Tracer</div>
                 </div>
                 <div class="skill-card">
                     <i class="fas fa-shield-virus"></i>
-                    <div class="skill-name">Kali Linux</div>
-                </div>
-                <div class="skill-card">
-                    <i class="fas fa-terminal"></i>
-                    <div class="skill-name">PowerShell</div>
+                    <div class="skill-name">Kali Linux / eJPT</div>
                 </div>
                 <div class="skill-card">
                     <i class="fab fa-java"></i>
                     <div class="skill-name">Java (OOP)</div>
                 </div>
                 <div class="skill-card">
-                    <i class="fas fa-lock"></i>
-                    <div class="skill-name">Penetration Testing</div>
+                    <i class="fas fa-video"></i>
+                    <div class="skill-name">CCTV & Gate Security</div>
                 </div>
                 <div class="skill-card">
-                    <i class="fas fa-server"></i>
-                    <div class="skill-name">VLANs & Subnetting</div>
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="skill-name">Fiber Optics & Infrastructure</div>
                 </div>
             </div>
         </div>
@@ -256,15 +274,15 @@
                     <h3><i class="fas fa-graduation-cap"></i> Education</h3>
                     
                     <div class="card">
-                        <h4>Diploma in Computer Security & Networks</h4>
-                        <span class="card-meta">2024 - Present (2026) | IAU</span>
-                        <p>Imam Abdulrahman Bin Faisal University. Specializing in advanced network security protocols.</p>
+                        <h4>Associate Diploma in Computer Network & Security</h4>
+                        <span class="card-meta">2024 - 2026 | Imam Abdulrahman Bin Faisal University</span>
+                        <p><strong>Graduated with Second-Class Honors (GPA: 4.37 / 5.0)</strong>. Focused on network security, routing & switching, Linux/Windows administration, and cybersecurity fundamentals.</p>
                     </div>
 
                     <div class="card">
                         <h4>High School Diploma</h4>
                         <span class="card-meta">2022 - 2024 | CS Track</span>
-                        <p>Dhahran-Imam Saud Al-Kabir. Computer Science & Engineering Track.</p>
+                        <p>Dhahran - Imam Saud Al-Kabir. Computer Science & Engineering Track.</p>
                     </div>
                 </div>
 
@@ -272,9 +290,19 @@
                     <h3><i class="fas fa-briefcase"></i> Experience</h3>
 
                     <div class="card">
+                        <h4>Communications Designer</h4>
+                        <span class="card-meta">Jan 2026 - May 2026 | Solution Leaders Fayez Engineering (SLFE)</span>
+                        <ul>
+                            <li><strong>Industrial Security Design:</strong> Designed CCTV, automated gate controls, and perimeter sensors following HCIS & Aramco standards.</li>
+                            <li><strong>MPP Engineering & Design:</strong> Created fiber optic routing layouts, trenching specifications, and duct line details using MicroStation.</li>
+                            <li><strong>Cyber Development:</strong> Worked with cross-functional teams aligning network topology layouts with cybersecurity frameworks.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
                         <h4>Sales Associate</h4>
-                        <span class="card-meta">2017 - 2018 | Al Raed Perfumes</span>
-                        <p>Managed inventory control and developed customer communication skills.</p>
+                        <span class="card-meta">2017 - 2018 | Alraaed Perfumes</span>
+                        <p>Managed inventory control, store workflow, and customer communications.</p>
                     </div>
                 </div>
 
@@ -284,17 +312,22 @@
 
     <section id="honors">
         <div class="container">
-            <h2 class="section-title">Honors & <span>Programs</span></h2>
+            <h2 class="section-title">Honors & <span>Certifications</span></h2>
             <div class="honors-grid">
                 <div class="honor-card">
+                    <div class="honor-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>eJPT Training Certificate</h3>
+                    <p style="color: var(--text-secondary);">eLearnSecurity Junior Penetration Tester training course completed via King Abdulaziz University.</p>
+                </div>
+                <div class="honor-card">
                     <div class="honor-icon"><i class="fas fa-crown"></i></div>
-                    <h3>Mawhiba Gifted Program</h3>
-                    <p style="color: var(--text-secondary);">Selected for the National Gifted Program by King Abdulaziz & his Companions Foundation for Giftedness and Creativity.</p>
+                    <h3>Mawhiba Student Program</h3>
+                    <p style="color: var(--text-secondary);">Member of the National Gifted Program organized by King Abdulaziz & his Companions Foundation for Giftedness and Creativity.</p>
                 </div>
                 <div class="honor-card">
                     <div class="honor-icon"><i class="fas fa-medal"></i></div>
                     <h3>National Olympiad (Ibdaa)</h3>
-                    <p style="color: var(--text-secondary);">Two-time participant in the national science & engineering competition. Honored for participation in middle school.</p>
+                    <p style="color: var(--text-secondary);">Two-time participant in the national science & engineering competition.</p>
                 </div>
             </div>
         </div>
@@ -302,23 +335,65 @@
 
     <section id="projects">
         <div class="container">
-            <h2 class="section-title">Selected <span>Projects</span></h2>
+            <h2 class="section-title">Academic Labs & <span>Featured Work</span></h2>
             <div class="projects-grid">
+                
+                <!-- University Academic Labs & Projects -->
                 <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-sitemap"></i></div>
-                    <h3>Network Config Lab</h3>
-                    <p style="color:var(--text-secondary);">Configured routers and switches using Packet Tracer with advanced Subnetting & VLAN implementation.</p>
+                    <div>
+                        <div class="project-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>Enterprise Network Architecture & Routing</h3>
+                        <p style="color:var(--text-secondary);">Designed and configured multi-router networks using Cisco Packet Tracer, implementing VLANs, OSPF routing protocols, DHCP, and Access Control Lists (ACLs) for secure network isolation.</p>
+                    </div>
+                    <span class="project-tag">Academic Lab | Cisco Packet Tracer</span>
                 </div>
+
                 <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-user-secret"></i></div>
-                    <h3>Security Analysis</h3>
-                    <p style="color:var(--text-secondary);">Utilized Kali Linux tools for vulnerability testing and security auditing on target systems.</p>
+                    <div>
+                        <div class="project-icon"><i class="fab fa-java"></i></div>
+                        <h3>Object-Oriented Programming (Java) Systems</h3>
+                        <p style="color:var(--text-secondary);">Developed desktop utility applications implementing OOP core principles (Inheritance, Polymorphism, Encapsulation) with data structures and clean modular code architecture.</p>
+                    </div>
+                    <span class="project-tag">Academic Project | Java</span>
                 </div>
+
                 <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-code"></i></div>
-                    <h3>PowerShell Automation</h3>
-                    <p style="color:var(--text-secondary);">Developed scripts to manage system tasks and automate administrative workflows efficiently.</p>
+                    <div>
+                        <div class="project-icon"><i class="fas fa-terminal"></i></div>
+                        <h3>Penetration Testing & Security Assessments</h3>
+                        <p style="color:var(--text-secondary);">Performed network scanning, vulnerability analysis, and ethical hacking exercises using Kali Linux tools (Nmap, Wireshark, Metasploit) during eJPT training labs.</p>
+                    </div>
+                    <span class="project-tag">Cybersecurity Lab | Kali Linux</span>
                 </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-icon"><i class="fas fa-server"></i></div>
+                        <h3>Server Administration & Operating Systems</h3>
+                        <p style="color:var(--text-secondary);">Hands-on experience in Linux terminal administration, user access management, SSH key management, and configuring Active Directory services in Windows Server environments.</p>
+                    </div>
+                    <span class="project-tag">Academic Lab | Linux / Windows Server</span>
+                </div>
+
+                <!-- SLFE Professional Work -->
+                <div class="project-card">
+                    <div>
+                        <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Industrial Security Infrastructure (HCIS)</h3>
+                        <p style="color:var(--text-secondary);">Designed CCTV positioning, automated barrier gates, and perimeter intrusion detection systems (PIDS) compliant with HCIS and Aramco guidelines in MicroStation.</p>
+                    </div>
+                    <span class="project-tag">Professional Work | MicroStation</span>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-icon"><i class="fas fa-drafting-compass"></i></div>
+                        <h3>MPP Fiber Optic Routing Layouts</h3>
+                        <p style="color:var(--text-secondary);">Drafted telecommunication schematics, fiber optic cable pathways, trench protection details, and duct lines for industrial infrastructure projects.</p>
+                    </div>
+                    <span class="project-tag">Professional Work | SLFE</span>
+                </div>
+
             </div>
         </div>
     </section>
@@ -326,10 +401,10 @@
     <footer id="contact" class="contact-section">
         <div class="container">
             <h2 style="font-size: 3rem; font-weight: 900;">Let's Work Together</h2>
-            <p style="margin-top: 20px; color: var(--text-secondary);">Ready to secure the next generation of networks?</p>
+            <p style="margin-top: 20px; color: var(--text-secondary);">Ready to deliver secure digital and telecommunication infrastructures.</p>
             
             <div class="contact-box">
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mazinalshehrioffcial@gmail.com" target="_blank" class="contact-btn">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mazinalshehriofficial@gmail.com" target="_blank" class="contact-btn">
                     <i class="fas fa-envelope"></i> Email Me
                 </a>
                 
@@ -345,7 +420,7 @@
             <br>
             <div style="margin-top: 50px; font-family: 'JetBrains Mono'; font-size: 0.8rem; color: #555;">
                 &copy; 2026 Mazin Alshehri. All Rights Reserved.<br>
-                Based in Dhahran, Saudi Arabia
+                Based in Dhahran, Eastern Province, Saudi Arabia
             </div>
         </div>
     </footer>
